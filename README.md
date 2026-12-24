@@ -20,6 +20,12 @@
    ```bash
    python Local_translator.py
    ```
+### Сборка автономного .exe (по желанию)
+Если вы хотите упаковать скрипт в один исполняемый файл для Windows (учтите, что из-за нейросетевых библиотек итоговый файл будет весить несколько сотен мегабайт):
+```bash
+pip install pyinstaller
+pyinstaller --onefile --windowed --icon Local_translator.ico --add-data "Local_translator.ico;." --collect-all langdetect Local_translator.py
+```
 
 ## 📖 Как начать пользоваться
 1. При первом запуске нажмите кнопку **`+ Языки`** в правом верхнем углу.
