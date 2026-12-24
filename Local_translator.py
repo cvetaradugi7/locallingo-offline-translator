@@ -1,3 +1,13 @@
+import os
+
+# Экономичный режим ctranslate2: меньше памяти при загрузке модели.
+# Должно стоять до первого импорта argostranslate (настройки читаются при импорте).
+# Если захочется максимального качества, можно задать ARGOS_COMPUTE_TYPE=float32,
+# но тогда потребуется заметно больше оперативной памяти.
+os.environ.setdefault("ARGOS_COMPUTE_TYPE", "int8")
+os.environ.setdefault("ARGOS_INTRA_THREADS", "2")
+os.environ.setdefault("ARGOS_INTER_THREADS", "1")
+
 import tkinter as tk
 from tkinter import ttk, messagebox
 import threading
@@ -283,7 +293,14 @@ class TranslatorApp:
             try:
                 result = argostranslate.translate.translate(text, from_code, to_code)
             except Exception as e:
-                result = f"Ошибка перевода: {e}\n(Возможно, не установлен пакет для этой пары языков)"
+                msg = str(e) or type(e).__name__
+                if isinstance(e, MemoryError) or "bad allocation" in msg:
+                    hint = "(Не хватает памяти: закройте лишние программы/вкладки или увеличьте файл подкачки)"
+                elif from_code == to_code:
+                    hint = "(Выбран один и тот же язык — выберите другой язык перевода)"
+                else:
+                    hint = "(Возможно, не установлен пакет для этой пары языков)"
+                result = f"Ошибка перевода: {msg}\n{hint}"
             self.root.after(0, lambda: self.update_output(result, req_id))
 
         threading.Thread(target=worker, daemon=True).start()
