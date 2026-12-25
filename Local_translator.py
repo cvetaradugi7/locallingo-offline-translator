@@ -7,6 +7,7 @@ import os
 os.environ.setdefault("ARGOS_COMPUTE_TYPE", "int8")
 os.environ.setdefault("ARGOS_INTRA_THREADS", "2")
 os.environ.setdefault("ARGOS_INTER_THREADS", "1")
+os.environ.setdefault("ARGOS_CHUNK_TYPE", "MINISBD")
 
 import tkinter as tk
 from tkinter import ttk, messagebox
